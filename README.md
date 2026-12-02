@@ -1,1 +1,1 @@
-
+# An opinionated color pallete.
