@@ -1,1 +1,1 @@
-# An opinionated color pallete.
+# cornflow√r - An opinionated color pallete.
