@@ -55,7 +55,9 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.5;
       min-height: 100vh;
-      padding: 64px 20px 88px;
+      display: flex;
+      flex-direction: column;
+      padding: 64px 20px 44px;
     }
 
     /* ==========================================================================
@@ -65,6 +67,7 @@
       width: 100%;
       max-width: 820px;
       margin: 0 auto;
+      flex: 1;
     }
 
     /* ==========================================================================
@@ -433,11 +436,44 @@
     }
 
     /* ==========================================================================
-       9. Responsive Refinements
+       9. Footer Source Link
+       ========================================================================== */
+    .page-footer {
+      width: 100%;
+      max-width: 820px;
+      margin: 40px auto 0;
+      text-align: center;
+    }
+
+    .source-link {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+      opacity: 0.68;
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 8px;
+      transition: opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    .source-link:hover {
+      opacity: 1;
+      background-color: rgba(57, 66, 47, 0.06);
+    }
+
+    .source-link:focus-visible {
+      opacity: 1;
+      outline: 2px solid var(--text);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       10. Responsive Refinements
        ========================================================================== */
     @media (max-width: 640px) {
       body {
-        padding: 44px 16px 72px;
+        padding: 44px 16px 36px;
       }
 
       .avatar-wrapper {
@@ -564,6 +600,16 @@
       </div>
     </section>
   </main>
+
+  <!-- Page Footer -->
+  <footer class="page-footer">
+    <a
+      class="source-link"
+      href="https://github.com/aara-dhya/cornflower"
+      target="_blank"
+      rel="noopener noreferrer"
+    >Source</a>
+  </footer>
 
   <!-- Shared Format Dropdown Menu -->
   <div id="formatDropdown" class="format-dropdown" role="listbox" aria-label="Color format options"></div>
