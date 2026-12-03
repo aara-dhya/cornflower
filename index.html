@@ -1,1 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cornflowér</title>
 
+  <!-- Google Fonts API: Playwrite AR (heading only) & Inter (body & table) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playwrite+AR:wght@100..400&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================================
+       1. Exact Color Palette Variables
+       ========================================================================== */
+    :root {
+      --page-bg: #F7F9F0;
+      --card-bg: #EEF2E2;
+      --border: #E1E8D0;
+      --navbar: #C9D2F7;
+      --button: #AEBDF2;
+      --button-hover: #D3C4EE;
+      --cta: #F8B1AA;
+      --hero: #FDE3E0;
+      --badge: #F8D0B5;
+      --highlight: #F6E8B1;
+      --footer: #C9DFA6;
+      --success: #C4E6D4;
+      --text: #39422F;
+    }
+
+    /* ==========================================================================
+       2. Base & Reset
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--page-bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 64px 20px 88px;
+    }
+
+    /* ==========================================================================
+       3. Centered Main Column
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* ==========================================================================
+       4. Top Circular PNG Avatar / Logo
+       ========================================================================== */
+    .avatar-wrapper {
+      position: relative;
+      width: 148px;
+      height: 148px;
+      margin: 0 auto 56px;
+      border-radius: 50%;
+      background-color: var(--button);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .avatar-wrapper:hover {
+      transform: scale(1.02);
+    }
+
+    .avatar-wrapper:focus-visible {
+      outline: 2px solid var(--text);
+      outline-offset: 4px;
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .avatar-img.loaded {
+      opacity: 1;
+    }
+
+    /* Subtle hover overlay hint for uploading a local PNG */
+    .avatar-hint {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(57, 66, 47, 0.28);
+      color: var(--page-bg);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+      text-align: center;
+      padding: 12px;
+    }
+
+    .avatar-wrapper:hover .avatar-hint,
+    .avatar-wrapper:focus-visible .avatar-hint {
+      opacity: 1;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ==========================================================================
+       5. Heading & Sentence (Left-Aligned Above Table Card)
+       ========================================================================== */
+    .page-header {
+      text-align: left;
+      margin-bottom: 24px;
+    }
+
+    .page-title {
+      font-family: 'Playwrite AR', cursive;
+      font-size: 2rem;
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .page-subtitle {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: var(--text);
+      opacity: 0.8;
+    }
+
+    /* ==========================================================================
+       6. Table Card & Responsive Scroll Wrapper
+       ========================================================================== */
+    .table-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table.palette-table {
+      width: 100%;
+      min-width: 620px;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    /* Header Row */
+    .palette-table thead th {
+      padding: 18px 24px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .palette-table thead th:nth-child(1) {
+      width: 26%;
+    }
+
+    .palette-table thead th:nth-child(2) {
+      width: 20%;
+    }
+
+    .palette-table thead th:nth-child(3) {
+      width: 29%;
+    }
+
+    .palette-table thead th:nth-child(4) {
+      width: 25%;
+    }
+
+    /* Column Format Trigger Button */
+    .format-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: none;
+      padding: 4px 8px;
+      margin: -4px -8px;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .format-trigger:hover,
+    .format-trigger[aria-expanded="true"] {
+      background-color: rgba(225, 232, 208, 0.75);
+    }
+
+    .format-trigger:focus-visible {
+      outline: 2px solid var(--text);
+      outline-offset: 2px;
+    }
+
+    .format-trigger svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      opacity: 0.72;
+      transition: transform 0.18s ease, opacity 0.15s ease;
+    }
+
+    .format-trigger:hover svg,
+    .format-trigger[aria-expanded="true"] svg {
+      opacity: 1;
+    }
+
+    .format-trigger[aria-expanded="true"] .chevron-icon {
+      transform: rotate(180deg);
+    }
+
+    /* Data Rows */
+    .palette-table tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.15s ease;
+    }
+
+    .palette-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .palette-table tbody tr:hover {
+      background-color: rgba(225, 232, 208, 0.55);
+    }
+
+    .palette-table tbody td {
+      padding: 15px 24px;
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--text);
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    /* Clickable Cell Buttons */
+    .copy-cell-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: none;
+      padding: 4px 8px;
+      margin: -4px -8px;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+      text-align: left;
+    }
+
+    .copy-cell-btn:hover {
+      background-color: rgba(57, 66, 47, 0.06);
+    }
+
+    .copy-cell-btn:active {
+      background-color: rgba(57, 66, 47, 0.11);
+    }
+
+    .copy-cell-btn:focus-visible {
+      outline: 2px solid var(--text);
+      outline-offset: 2px;
+    }
+
+    .role-btn {
+      font-weight: 500;
+    }
+
+    .code-btn {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+
+    /* Color Swatch Dot */
+    .swatch-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(57, 66, 47, 0.16);
+      display: inline-block;
+    }
+
+    /* ==========================================================================
+       7. Format Dropdown Menu (Fixed Position to Prevent Overflow Clipping)
+       ========================================================================== */
+    .format-dropdown {
+      position: fixed;
+      z-index: 50;
+      min-width: 196px;
+      background-color: var(--page-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px;
+      box-shadow: 0 10px 28px rgba(57, 66, 47, 0.09), 0 2px 6px rgba(57, 66, 47, 0.04);
+      opacity: 0;
+      transform: translateY(-4px);
+      pointer-events: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .format-dropdown.open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .dropdown-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8125rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.12s ease;
+    }
+
+    .dropdown-option:hover {
+      background-color: var(--card-bg);
+    }
+
+    .dropdown-option.active {
+      background-color: var(--card-bg);
+      font-weight: 600;
+    }
+
+    .dropdown-check {
+      width: 14px;
+      height: 14px;
+      opacity: 0;
+      flex-shrink: 0;
+    }
+
+    .dropdown-option.active .dropdown-check {
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       8. Floating Copy Toast Pill
+       ========================================================================== */
+    .toast-pill {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(16px);
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background-color: var(--success);
+      color: var(--text);
+      border: 1px solid rgba(57, 66, 47, 0.12);
+      border-radius: 9999px;
+      padding: 10px 18px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 8px 24px rgba(57, 66, 47, 0.1);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+      max-width: calc(100vw - 32px);
+      white-space: nowrap;
+    }
+
+    .toast-pill.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       9. Responsive Refinements
+       ========================================================================== */
+    @media (max-width: 640px) {
+      body {
+        padding: 44px 16px 72px;
+      }
+
+      .avatar-wrapper {
+        width: 124px;
+        height: 124px;
+        margin-bottom: 40px;
+      }
+
+      .page-title {
+        font-size: 1.75rem;
+      }
+
+      .palette-table thead th,
+      .palette-table tbody td {
+        padding: 14px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- Top Circular PNG Avatar / Logo -->
+    <div
+      id="avatarTrigger"
+      class="avatar-wrapper"
+      role="button"
+      tabindex="0"
+      aria-label="Upload or preview a PNG logo"
+      title="Click to select a PNG image"
+    >
+      <!-- Loads logo.png if present; otherwise stays seamlessly transparent over var(--button) -->
+      <img
+        id="avatarImg"
+        class="avatar-img"
+        src="logo.png"
+        alt="Palette logo"
+      />
+      <span class="avatar-hint">Select PNG</span>
+      <input
+        id="avatarInput"
+        class="sr-only"
+        type="file"
+        accept="image/png,image/*"
+      />
+    </div>
+
+    <!-- Heading & Single-Sentence Description -->
+    <header class="page-header">
+      <h1 class="page-title">cornflowér</h1>
+      <p class="page-subtitle">
+        An opinionated color pallete.
+      </p>
+    </header>
+
+    <!-- 14-Row (1 Header + 13 Data) x 4-Column Palette Table Card -->
+    <section class="table-card" aria-label="Color palette values">
+      <div class="table-scroll">
+        <table class="palette-table">
+          <thead>
+            <tr>
+              <th scope="col">Role</th>
+              <th scope="col">
+                <button
+                  type="button"
+                  class="format-trigger"
+                  data-column="hex"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                >
+                  <!-- Copy SVG Icon -->
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span>Hex</span>
+                  <!-- Chevron Down SVG Icon -->
+                  <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+              </th>
+              <th scope="col">
+                <button
+                  type="button"
+                  class="format-trigger"
+                  data-column="hsl"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span>HSL</span>
+                  <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+              </th>
+              <th scope="col">
+                <button
+                  type="button"
+                  class="format-trigger"
+                  data-column="rgb"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span>RGB</span>
+                  <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="paletteBody">
+            <!-- Populated dynamically from the 13-color palette dataset -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Format Dropdown Menu -->
+  <div id="formatDropdown" class="format-dropdown" role="listbox" aria-label="Color format options"></div>
+
+  <!-- Floating Copy Toast Pill -->
+  <div id="toastPill" class="toast-pill" role="status" aria-live="polite">
+    <span id="toastSwatch" class="swatch-dot"></span>
+    <span id="toastText">Copied</span>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. Exact 13-Row Color Palette Dataset
+       ========================================================================== */
+    const PALETTE = [
+      { role: 'Page BG',      variable: '--page-bg',      hex: 'F7F9F0', hsl: [73, 43, 96],  rgb: [247, 249, 240] },
+      { role: 'Card BG',      variable: '--card-bg',      hex: 'EEF2E2', hsl: [75, 38, 92],  rgb: [238, 242, 226] },
+      { role: 'Border',       variable: '--border',       hex: 'E1E8D0', hsl: [78, 34, 86],  rgb: [225, 232, 208] },
+      { role: 'Navbar',       variable: '--navbar',       hex: 'C9D2F7', hsl: [228, 74, 88], rgb: [201, 210, 247] },
+      { role: 'Button',       variable: '--button',       hex: 'AEBDF2', hsl: [227, 72, 82], rgb: [174, 189, 242] },
+      { role: 'Button Hover', variable: '--button-hover', hex: 'D3C4EE', hsl: [261, 55, 85], rgb: [211, 196, 238] },
+      { role: 'CTA',          variable: '--cta',          hex: 'F8B1AA', hsl: [5, 85, 82],   rgb: [248, 177, 170] },
+      { role: 'Hero',         variable: '--hero',         hex: 'FDE3E0', hsl: [6, 88, 94],   rgb: [253, 227, 224] },
+      { role: 'Badge',        variable: '--badge',        hex: 'F8D0B5', hsl: [24, 83, 84],  rgb: [248, 208, 181] },
+      { role: 'Highlight',    variable: '--highlight',    hex: 'F6E8B1', hsl: [48, 79, 83],  rgb: [246, 232, 177] },
+      { role: 'Footer',       variable: '--footer',       hex: 'C9DFA6', hsl: [83, 47, 76],  rgb: [201, 223, 166] },
+      { role: 'Success',      variable: '--success',      hex: 'C4E6D4', hsl: [148, 40, 84], rgb: [196, 230, 212] },
+      { role: 'Text',         variable: '--text',         hex: '39422F', hsl: [88, 17, 22],  rgb: [57, 66, 47] }
+    ];
+
+    /* ==========================================================================
+       2. Column Format Definitions & Active State
+       ========================================================================== */
+    const FORMATTERS = {
+      hex: [
+        { id: 'upper-hash', label: '#F7F9F0', format: (c) => `#${c.hex.toUpperCase()}` },
+        { id: 'lower-hash', label: '#f7f9f0', format: (c) => `#${c.hex.toLowerCase()}` },
+        { id: 'no-hash',    label: 'F7F9F0',  format: (c) => c.hex.toUpperCase() }
+      ],
+      hsl: [
+        { id: 'modern', label: 'hsl(73deg 43% 96%)', format: (c) => `hsl(${c.hsl[0]}deg ${c.hsl[1]}% ${c.hsl[2]}%)` },
+        { id: 'legacy', label: 'hsl(73, 43%, 96%)',  format: (c) => `hsl(${c.hsl[0]}, ${c.hsl[1]}%, ${c.hsl[2]}%)` },
+        { id: 'raw',    label: '73deg 43% 96%',      format: (c) => `${c.hsl[0]}deg ${c.hsl[1]}% ${c.hsl[2]}%` }
+      ],
+      rgb: [
+        { id: 'comma', label: 'rgb(247, 249, 240)', format: (c) => `rgb(${c.rgb[0]}, ${c.rgb[1]}, ${c.rgb[2]})` },
+        { id: 'space', label: 'rgb(247 249 240)',   format: (c) => `rgb(${c.rgb[0]} ${c.rgb[1]} ${c.rgb[2]})` },
+        { id: 'raw',   label: '247, 249, 240',      format: (c) => `${c.rgb[0]}, ${c.rgb[1]}, ${c.rgb[2]}` }
+      ]
+    };
+
+    const activeFormat = {
+      hex: 'upper-hash',
+      hsl: 'modern',
+      rgb: 'comma'
+    };
+
+    /* ==========================================================================
+       3. DOM References
+       ========================================================================== */
+    const paletteBody = document.getElementById('paletteBody');
+    const formatDropdown = document.getElementById('formatDropdown');
+    const formatTriggers = document.querySelectorAll('.format-trigger');
+    const toastPill = document.getElementById('toastPill');
+    const toastSwatch = document.getElementById('toastSwatch');
+    const toastText = document.getElementById('toastText');
+    const avatarTrigger = document.getElementById('avatarTrigger');
+    const avatarImg = document.getElementById('avatarImg');
+    const avatarInput = document.getElementById('avatarInput');
+
+    let openColumn = null;
+    let toastTimer = null;
+
+    /* ==========================================================================
+       4. Helper: Format Value for a Color & Column
+       ========================================================================== */
+    function getFormattedValue(color, column) {
+      const options = FORMATTERS[column];
+      const selected = options.find((opt) => opt.id === activeFormat[column]) || options[0];
+      return selected.format(color);
+    }
+
+    /* ==========================================================================
+       5. Render Table Rows
+       ========================================================================== */
+    function renderTable() {
+      paletteBody.innerHTML = '';
+
+      PALETTE.forEach((color) => {
+        const tr = document.createElement('tr');
+        const hexFull = `#${color.hex}`;
+        const varValue = `var(${color.variable})`;
+
+        // Column 1: Role (Swatch + Name, copies CSS variable on click)
+        const tdRole = document.createElement('td');
+        const roleBtn = document.createElement('button');
+        roleBtn.type = 'button';
+        roleBtn.className = 'copy-cell-btn role-btn';
+        roleBtn.title = `Copy ${varValue}`;
+        roleBtn.innerHTML = `
+          <span class="swatch-dot" style="background-color: ${hexFull};"></span>
+          <span>${color.role}</span>
+        `;
+        roleBtn.addEventListener('click', () => copyValue(varValue, hexFull));
+        tdRole.appendChild(roleBtn);
+        tr.appendChild(tdRole);
+
+        // Columns 2, 3, 4: Hex, HSL, RGB
+        ['hex', 'hsl', 'rgb'].forEach((col) => {
+          const td = document.createElement('td');
+          const value = getFormattedValue(color, col);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'copy-cell-btn code-btn';
+          btn.textContent = value;
+          btn.title = `Copy ${value}`;
+          btn.addEventListener('click', () => copyValue(value, hexFull));
+          td.appendChild(btn);
+          tr.appendChild(td);
+        });
+
+        paletteBody.appendChild(tr);
+      });
+    }
+
+    /* ==========================================================================
+       6. Clipboard Copy & Floating Toast Pill
+       ========================================================================== */
+    function copyValue(text, swatchHex) {
+      let copied = false;
+
+      // Use execCommand('copy') for reliable iFrame & local-file compatibility
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        textarea.setSelectionRange(0, textarea.value.length);
+        copied = document.execCommand('copy');
+        document.body.removeChild(textarea);
+      } catch (err) {
+        copied = false;
+      }
+
+      if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+
+      showToast(`Copied ${text}`, swatchHex);
+    }
+
+    function showToast(message, swatchHex) {
+      toastSwatch.style.backgroundColor = swatchHex;
+      toastText.textContent = message;
+      toastPill.classList.add('visible');
+
+      if (toastTimer) {
+        clearTimeout(toastTimer);
+      }
+      toastTimer = setTimeout(() => {
+        toastPill.classList.remove('visible');
+      }, 2000);
+    }
+
+    /* ==========================================================================
+       7. Column Header Dropdown Menu Logic
+       ========================================================================== */
+    function closeDropdown() {
+      formatDropdown.classList.remove('open');
+      formatTriggers.forEach((btn) => btn.setAttribute('aria-expanded', 'false'));
+      openColumn = null;
+    }
+
+    function openDropdownFor(column, triggerEl) {
+      const options = FORMATTERS[column];
+      formatDropdown.innerHTML = '';
+
+      options.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'dropdown-option' + (activeFormat[column] === opt.id ? ' active' : '');
+        btn.setAttribute('role', 'option');
+        btn.setAttribute('aria-selected', activeFormat[column] === opt.id ? 'true' : 'false');
+        btn.innerHTML = `
+          <span>${opt.label}</span>
+          <svg class="dropdown-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        `;
+        btn.addEventListener('click', () => {
+          activeFormat[column] = opt.id;
+          renderTable();
+          closeDropdown();
+        });
+        formatDropdown.appendChild(btn);
+      });
+
+      // Position dropdown neatly below the clicked header button
+      const rect = triggerEl.getBoundingClientRect();
+      const dropdownWidth = 204;
+      const leftPos = Math.min(
+        Math.max(12, rect.left),
+        window.innerWidth - dropdownWidth - 12
+      );
+      formatDropdown.style.top = `${rect.bottom + 8}px`;
+      formatDropdown.style.left = `${leftPos}px`;
+
+      formatTriggers.forEach((btn) => {
+        btn.setAttribute('aria-expanded', btn === triggerEl ? 'true' : 'false');
+      });
+
+      formatDropdown.classList.add('open');
+      openColumn = column;
+    }
+
+    formatTriggers.forEach((trigger) => {
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const col = trigger.dataset.column;
+        if (openColumn === col) {
+          closeDropdown();
+        } else {
+          openDropdownFor(col, trigger);
+        }
+      });
+    });
+
+    // Close dropdown on outside click, Escape key, or scroll/resize
+    document.addEventListener('click', (e) => {
+      if (openColumn && !formatDropdown.contains(e.target)) {
+        closeDropdown();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && openColumn) {
+        closeDropdown();
+      }
+    });
+
+    window.addEventListener('resize', closeDropdown);
+    window.addEventListener('scroll', closeDropdown, true);
+
+    /* ==========================================================================
+       8. Top Circular PNG Avatar / Local File Preview
+       ========================================================================== */
+    avatarImg.addEventListener('load', () => {
+      // Only show if image actually has natural dimensions
+      if (avatarImg.naturalWidth > 0) {
+        avatarImg.classList.add('loaded');
+      }
+    });
+
+    avatarImg.addEventListener('error', () => {
+      // Keep the clean solid periwinkle circle visible if logo.png is absent
+      avatarImg.classList.remove('loaded');
+    });
+
+    avatarTrigger.addEventListener('click', () => {
+      avatarInput.click();
+    });
+
+    avatarTrigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        avatarInput.click();
+      }
+    });
+
+    avatarInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        avatarImg.src = event.target.result;
+        avatarImg.classList.add('loaded');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    /* ==========================================================================
+       9. Initial Render
+       ========================================================================== */
+    renderTable();
+  </script>
+</body>
+</html>
