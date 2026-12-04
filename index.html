@@ -33,6 +33,18 @@
       --text: #39422F;
     }
 
+    [data-theme="ocean"] {
+      --page-bg: #F5F6FD;
+      --card-bg: #EAEDFB;
+      --border: #DCE0F7;
+      --text: #363C63;
+      --navbar: #C9D2F7;
+      --button: #AEBDF2;
+      --button-hover: #D3C4EE;
+      --hero: #E8E2F8;
+      --footer: #C9D2F7;
+    }
+
     /* ==========================================================================
        2. Base & Reset
        ========================================================================== */
@@ -169,6 +181,14 @@
       font-weight: 400;
       color: var(--text);
       opacity: 0.8;
+    }
+
+    .section-header {
+      margin-top: 56px;
+    }
+
+    .section-title {
+      font-size: 1.65rem;
     }
 
     /* ==========================================================================
@@ -339,6 +359,27 @@
       display: inline-block;
     }
 
+    [data-theme="ocean"] .format-trigger:hover,
+    [data-theme="ocean"] .format-trigger[aria-expanded="true"] {
+      background-color: rgba(220, 224, 247, 0.75);
+    }
+
+    [data-theme="ocean"] .palette-table tbody tr:hover {
+      background-color: rgba(220, 224, 247, 0.55);
+    }
+
+    [data-theme="ocean"] .copy-cell-btn:hover {
+      background-color: rgba(54, 60, 99, 0.06);
+    }
+
+    [data-theme="ocean"] .copy-cell-btn:active {
+      background-color: rgba(54, 60, 99, 0.11);
+    }
+
+    [data-theme="ocean"] .swatch-dot {
+      border-color: rgba(54, 60, 99, 0.16);
+    }
+
     /* ==========================================================================
        7. Format Dropdown Menu (Fixed Position to Prevent Overflow Clipping)
        ========================================================================== */
@@ -486,6 +527,14 @@
         font-size: 1.75rem;
       }
 
+      .section-header {
+        margin-top: 44px;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+      }
+
       .palette-table thead th,
       .palette-table tbody td {
         padding: 14px 16px;
@@ -599,6 +648,83 @@
         </table>
       </div>
     </section>
+
+    <!-- Ocean Alternate Monochrome Palette Heading & Table Card -->
+    <header class="page-header section-header">
+      <h2 class="page-title section-title">ocean</h2>
+      <p class="page-subtitle">
+        Alternate monochrome palette.
+      </p>
+    </header>
+
+    <section class="table-card" data-theme="ocean" aria-label="Ocean alternate monochrome palette values">
+      <div class="table-scroll">
+        <table class="palette-table">
+          <thead>
+            <tr>
+              <th scope="col">Role</th>
+              <th scope="col">
+                <button
+                  type="button"
+                  class="format-trigger"
+                  data-column="hex"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span>Hex</span>
+                  <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+              </th>
+              <th scope="col">
+                <button
+                  type="button"
+                  class="format-trigger"
+                  data-column="hsl"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span>HSL</span>
+                  <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+              </th>
+              <th scope="col">
+                <button
+                  type="button"
+                  class="format-trigger"
+                  data-column="rgb"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span>RGB</span>
+                  <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="oceanPaletteBody">
+            <!-- Populated dynamically from the 9-color ocean palette dataset -->
+          </tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
   <!-- Page Footer -->
@@ -640,6 +766,18 @@
       { role: 'Text',         variable: '--text',         hex: '39422F', hsl: [88, 17, 22],  rgb: [57, 66, 47] }
     ];
 
+    const OCEAN_PALETTE = [
+      { role: 'Page BG',      variable: '--page-bg',      hex: 'F5F6FD', hsl: [232, 67, 98], rgb: [245, 246, 253] },
+      { role: 'Card BG',      variable: '--card-bg',      hex: 'EAEDFB', hsl: [229, 68, 95], rgb: [234, 237, 251] },
+      { role: 'Border',       variable: '--border',       hex: 'DCE0F7', hsl: [231, 63, 92], rgb: [220, 224, 247] },
+      { role: 'Text',         variable: '--text',         hex: '363C63', hsl: [232, 29, 30], rgb: [54, 60, 99] },
+      { role: 'Navbar',       variable: '--navbar',       hex: 'C9D2F7', hsl: [228, 74, 88], rgb: [201, 210, 247] },
+      { role: 'Button',       variable: '--button',       hex: 'AEBDF2', hsl: [227, 72, 82], rgb: [174, 189, 242] },
+      { role: 'Button Hover', variable: '--button-hover', hex: 'D3C4EE', hsl: [261, 55, 85], rgb: [211, 196, 238] },
+      { role: 'Hero',         variable: '--hero',         hex: 'E8E2F8', hsl: [256, 61, 93], rgb: [232, 226, 248] },
+      { role: 'Footer',       variable: '--footer',       hex: 'C9D2F7', hsl: [228, 74, 88], rgb: [201, 210, 247] }
+    ];
+
     /* ==========================================================================
        2. Column Format Definitions & Active State
        ========================================================================== */
@@ -671,6 +809,7 @@
        3. DOM References
        ========================================================================== */
     const paletteBody = document.getElementById('paletteBody');
+    const oceanPaletteBody = document.getElementById('oceanPaletteBody');
     const formatDropdown = document.getElementById('formatDropdown');
     const formatTriggers = document.querySelectorAll('.format-trigger');
     const toastPill = document.getElementById('toastPill');
@@ -680,7 +819,7 @@
     const avatarImg = document.getElementById('avatarImg');
     const avatarInput = document.getElementById('avatarInput');
 
-    let openColumn = null;
+    let openTrigger = null;
     let toastTimer = null;
 
     /* ==========================================================================
@@ -695,10 +834,10 @@
     /* ==========================================================================
        5. Render Table Rows
        ========================================================================== */
-    function renderTable() {
-      paletteBody.innerHTML = '';
+    function renderPaletteRows(tbodyEl, paletteData) {
+      tbodyEl.innerHTML = '';
 
-      PALETTE.forEach((color) => {
+      paletteData.forEach((color) => {
         const tr = document.createElement('tr');
         const hexFull = `#${color.hex}`;
         const varValue = `var(${color.variable})`;
@@ -731,8 +870,13 @@
           tr.appendChild(td);
         });
 
-        paletteBody.appendChild(tr);
+        tbodyEl.appendChild(tr);
       });
+    }
+
+    function renderTables() {
+      renderPaletteRows(paletteBody, PALETTE);
+      renderPaletteRows(oceanPaletteBody, OCEAN_PALETTE);
     }
 
     /* ==========================================================================
@@ -784,7 +928,7 @@
     function closeDropdown() {
       formatDropdown.classList.remove('open');
       formatTriggers.forEach((btn) => btn.setAttribute('aria-expanded', 'false'));
-      openColumn = null;
+      openTrigger = null;
     }
 
     function openDropdownFor(column, triggerEl) {
@@ -805,7 +949,7 @@
         `;
         btn.addEventListener('click', () => {
           activeFormat[column] = opt.id;
-          renderTable();
+          renderTables();
           closeDropdown();
         });
         formatDropdown.appendChild(btn);
@@ -826,14 +970,14 @@
       });
 
       formatDropdown.classList.add('open');
-      openColumn = column;
+      openTrigger = triggerEl;
     }
 
     formatTriggers.forEach((trigger) => {
       trigger.addEventListener('click', (e) => {
         e.stopPropagation();
         const col = trigger.dataset.column;
-        if (openColumn === col) {
+        if (openTrigger === trigger) {
           closeDropdown();
         } else {
           openDropdownFor(col, trigger);
@@ -843,13 +987,13 @@
 
     // Close dropdown on outside click, Escape key, or scroll/resize
     document.addEventListener('click', (e) => {
-      if (openColumn && !formatDropdown.contains(e.target)) {
+      if (openTrigger && !formatDropdown.contains(e.target)) {
         closeDropdown();
       }
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && openColumn) {
+      if (e.key === 'Escape' && openTrigger) {
         closeDropdown();
       }
     });
@@ -897,7 +1041,7 @@
     /* ==========================================================================
        9. Initial Render
        ========================================================================== */
-    renderTable();
+    renderTables();
   </script>
 </body>
 </html>
