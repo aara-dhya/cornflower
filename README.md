@@ -1,1 +1,1 @@
-# cornflower - An opinionated color pallete.
+# cornflower - An opinionated color palette.
